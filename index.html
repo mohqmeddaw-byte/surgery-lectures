@@ -159,8 +159,8 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .srcline{text-align:left}
 #pnav .tab.paper.centered{grid-column:1 / -1;justify-self:center;width:calc(50% - 4px)}
 @media (min-width:768px){#pnav .tab.paper.centered{width:calc(25% - 6px)}}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.actions .btn-danger{margin-left:auto}
+.actions{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:10px}
+.actions .btn-danger{grid-column:1 / -1;justify-self:center}
 .btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
