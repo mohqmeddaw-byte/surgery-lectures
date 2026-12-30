@@ -167,7 +167,6 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <body>
 <div class="wrap">
 <h1>Surgery &amp; Anaesthesia</h1>
-<p class="intro">Study by lecture or by exam paper. Pick one answer and it marks itself straight away, with the source in the file.</p>
 <p class="counts" id="counts"></p>
 <div class="navwrap"><p class="navcap">Lectures</p><nav class="nav" id="nav" aria-label="Lectures"></nav></div>
 <div class="navwrap"><p class="navcap">Papers</p><nav class="nav papers" id="pnav" aria-label="Papers"></nav></div>
@@ -329,7 +328,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 const tab=l=>'<button type="button" class="tab" data-lec="'+l.id+'" aria-pressed="false" title="'+esc(l.en)+'" aria-label="'+esc(l.en)+', '+l.items.length+' questions">'+esc(l.label)+'</button>';
 document.getElementById('nav').innerHTML=DATA.lectures.map(tab).join('');
 document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="button" class="tab paper'+(p.id==='rep'?' centered':'')+'" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="auto">'+esc(p.short)+' · <b>'+p.items.length+'</b></span></button>').join('');
-document.getElementById('counts').textContent=(function(){let n=0;DATA.lectures.forEach(l=>n+=l.items.length);return n+' questions from the lecture file across nine lectures, and '+DATA.papers.reduce((a,p)=>a+p.items.length,0)+' more from the four exam papers and the repeats file. Each lecture also opens its slides and summary.';})();
+document.getElementById('counts').textContent=(function(){let n=0;DATA.lectures.forEach(l=>n+=l.items.length);return n+' questions from the lectures and '+DATA.papers.reduce((a,p)=>a+p.items.length,0)+' from the exam papers.';})();
 load();
 render();
 </script>
