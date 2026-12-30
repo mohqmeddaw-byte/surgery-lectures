@@ -138,8 +138,9 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .sheet .bd img{width:100%;border-radius:10px;border:1px solid var(--line-strong);margin-bottom:10px;display:block;background:#fff}
 .psnip{display:block;max-width:100%;max-height:150px;width:auto;margin:2px auto 4px;background:#fffdf7;border:1px solid #e2dccd;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
 .zoom{position:fixed;inset:0;background:rgb(3 6 12 / .97);z-index:100;display:none;padding:10px}
-.zoom.on{display:flex;align-items:center;justify-content:center;overflow:hidden}
-.zoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:8px;background:#fff}
+.zoom.on{display:flex;align-items:center;justify-content:center;overflow:auto}
+.zoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:8px;background:#fff;cursor:zoom-in}
+.zoom img.act{max-width:none;max-height:none;width:auto;height:auto;cursor:zoom-out}
 .tab.paper.imp{border-color:#d9534f;background:linear-gradient(180deg,rgba(217,83,79,.20),rgba(217,83,79,.10));box-shadow:inset 0 0 0 1px rgba(217,83,79,.35)}
 .tab.paper.imp span{color:#ffd9d6}
 .tab.paper.imp b{color:#ffb3ae}
@@ -297,13 +298,14 @@ function closeSlides(){
   document.getElementById('sumbody').innerHTML='';
   window.scrollTo(0,_sumY);
 }
-function openZoom(src){document.getElementById('zimg').src=src;document.getElementById('zoom').classList.add('on');}
-function closeZoom(){document.getElementById('zoom').classList.remove('on');document.getElementById('zimg').src='';}
+function openZoom(src){var i=document.getElementById('zimg');i.classList.remove('act');i.src=src;document.getElementById('zoom').classList.add('on');}
+function closeZoom(){var z=document.getElementById('zoom');z.classList.remove('on');var i=document.getElementById('zimg');i.classList.remove('act');i.src='';}
 
 let _lastTap=0;
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-sumclose]')){closeSlides();return;}
-  if(e.target.id==='zoom'||e.target.closest('.zoom img')){closeZoom();return;}
+  if(e.target.id==='zoom'){closeZoom();return;}
+  if(e.target.closest('.zoom img')){const zi=e.target.closest('.zoom img');zi.classList.toggle('act');document.getElementById('zoom').scrollTo(0,0);return;}
   const z=e.target.closest('[data-zoom]');
   if(z){openZoom(z.dataset.zoom);return;}
   const t=e.target.closest('[data-opt],[data-reveal],[data-next],[data-prev],[data-restart],[data-missed],[data-jump],[data-nav],[data-close],[data-lec],[data-pap],[data-slides]');
@@ -333,7 +335,7 @@ document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="butt
 document.getElementById('counts').textContent=(function(){let n=0;DATA.lectures.forEach(l=>n+=l.items.length);return n+' questions from the lectures and '+DATA.papers.reduce((a,p)=>a+p.items.length,0)+' from the exam papers.';})();
 load();
 render();
-document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.qs');if(im){document.getElementById('zimg').src=im.getAttribute('src');document.getElementById('zoom').classList.add('on');}});
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.qs');if(im){openZoom(im.getAttribute('src'));}});
 </script>
 </body>
 </html>
