@@ -171,7 +171,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn:disabled{opacity:.45;cursor:default}
 .arx{direction:rtl;text-align:right;margin:12px 0 0;padding:0;font-size:13.5px;line-height:1.85;color:var(--ink2)}
 .actions-q{grid-template-columns:1fr 1fr;column-gap:12px;row-gap:34px}
-.qs{display:block;width:auto;max-width:min(100%,320px);max-height:190px;height:auto;margin:12px auto 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);cursor:zoom-in;background:#fff}
+.qfig{margin:16px 0;border:2px solid var(--accent);border-radius:6px 18px;overflow:hidden;background:#fff}.qfig .qs{display:block;width:100%;max-width:100%;height:auto;max-height:none;margin:0;border:0;border-radius:0;cursor:zoom-in;background:#fff}
 </style>
 </head>
 <body>
@@ -274,7 +274,7 @@ function render(){
       '<h3 class="q" dir="ltr" lang="en" tabindex="-1">'+esc(q.q)+'</h3>'+opts+
       (revealDone?'<div class="fb '+(s.results[s.queue[s.pos]]?'is-ok':'is-no')+'">'+
         '<p class="verdict">'+(s.results[s.queue[s.pos]]?'Correct: '+esc(ansLabel(q)):'Correct answer: '+esc(ansLabel(q)))+'</p>'+
-        (q.s?'<img class="qs" src="'+esc(q.s)+'" alt="">':'')+(q.x?'<p class="arx" dir="rtl" lang="ar">'+esc(q.x)+'</p>':'')+'<p class="srcline">Source: '+esc(q.sl)+'.</p>'+
+        (q.s?'<figure class="qfig"><img class="qs" src="'+esc(q.s)+'" alt=""></figure>':'')+(q.x?'<p class="arx" dir="rtl" lang="ar">'+esc(q.x)+'</p>':'')+'<p class="srcline">Source: '+esc(q.sl)+'.</p>'+
         '</div>':'')+
       '<div class="actions actions-q">'+
       '<button type="button" class="btn btn-primary" data-prev="1"'+(s.pos>0?'':' disabled')+'>Previous</button>'+
