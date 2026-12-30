@@ -157,6 +157,8 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bd .sumtext h3{margin:16px 0 4px;font-size:14px;color:var(--ink)}
 .bd .sumtext p{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
 .srcline{text-align:left}
+#pnav .tab.paper.centered{grid-column:1 / -1;justify-self:center;width:calc(50% - 4px)}
+@media (min-width:768px){#pnav .tab.paper.centered{width:calc(25% - 6px)}}
 </style>
 </head>
 <body>
@@ -321,7 +323,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('zoom').classList.contains('on')){closeZoom();return;}if(document.getElementById('sheet').classList.contains('on')){closeSlides();return;}if(navOpen){navOpen=false;render();}}});
 const tab=l=>'<button type="button" class="tab" data-lec="'+l.id+'" aria-pressed="false" title="'+esc(l.en)+'" aria-label="'+esc(l.en)+', '+l.items.length+' questions">'+esc(l.label)+'</button>';
 document.getElementById('nav').innerHTML=DATA.lectures.map(tab).join('');
-document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="button" class="tab paper" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="auto">'+esc(p.short)+' · <b>'+p.items.length+'</b></span></button>').join('');
+document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="button" class="tab paper'+(p.id==='rep'?' centered':'')+'" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="auto">'+esc(p.short)+' · <b>'+p.items.length+'</b></span></button>').join('');
 document.getElementById('counts').textContent=(function(){let n=0;DATA.lectures.forEach(l=>n+=l.items.length);return n+' questions from the lecture file across nine lectures, and '+DATA.papers.reduce((a,p)=>a+p.items.length,0)+' more from the four exam papers and the repeats file. Each lecture also opens its slides and summary.';})();
 load();
 render();
