@@ -159,6 +159,9 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .srcline{text-align:left}
 #pnav .tab.paper.centered{grid-column:1 / -1;justify-self:center;width:calc(50% - 4px)}
 @media (min-width:768px){#pnav .tab.paper.centered{width:calc(25% - 6px)}}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.actions .btn-danger{margin-left:auto}
+.btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -265,7 +268,9 @@ function render(){
         '<p class="verdict">'+(s.results[s.queue[s.pos]]?'Correct: '+esc(ansLabel(q)):'Correct answer: '+esc(ansLabel(q)))+'</p>'+
         '<p class="srcline">Source: '+esc(q.sl)+'.</p>'+
         '</div>':'')+
-      '<div class="actions">'+(s.pos>0?'<button type="button" class="btn btn-primary" data-prev="1">Previous</button>':'')+(revealDone?'<button type="button" class="btn btn-primary" data-next="1">'+(s.pos+1===s.queue.length?'Result':'Next question')+'</button>':'')+
+      '<div class="actions">'+
+      '<button type="button" class="btn btn-primary" data-prev="1"'+(s.pos>0?'':' disabled')+'>Previous</button>'+
+      '<button type="button" class="btn btn-primary" data-next="1">'+(s.pos+1===s.queue.length?'Result':'Next question')+'</button>'+
       '<button type="button" class="btn btn-danger" data-restart="1">Start again</button></div>'+
       '</section>';
   }
