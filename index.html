@@ -156,6 +156,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bd .sumtext{padding:0 2px 10px}
 .bd .sumtext h3{margin:16px 0 4px;font-size:14px;color:var(--ink)}
 .bd .sumtext p{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.srcline{text-align:left}
 </style>
 </head>
 <body>
@@ -263,12 +264,12 @@ let _sumY=0;
 function openSlides(){
   const lo=lecOf(cur);if(!lo)return;
   _sumY=window.scrollY||window.pageYOffset||0;
-  document.getElementById('sumtitle').textContent='Lecture '+lo.n+' — '+lo.en;
+  document.getElementById('sumtitle').textContent='Lecture '+lo.n+' · '+lo.en;
   let html='';
   if(lo.sum&&lo.sum.length){html+='<div class="sumtext">'+lo.sum.map(p=>(p.h?'<h3>'+esc(p.h)+'</h3>':'')+'<p>'+esc(p.t)+'</p>').join('')+'</div>';}
   else if(lo.sumnote){html+='<p class="result-note">'+esc(lo.sumnote)+'</p>';}
   html+='<p class="srcline">'+lo.slides.length+' slides · tap one to zoom</p>';
-  html+=lo.slides.map((src,i)=>'<img src="'+src+'" alt="Slide '+(i+1)+'" data-zoom="'+src+'" loading="lazy">').join('');
+  html+=lo.slides.map((src,i)=>'<img src="'+src+'" alt="Slide '+(i+1)+'" data-zoom="'+src+'">').join('');
   document.getElementById('sumbody').innerHTML=html;
   document.getElementById('sumbody').scrollTop=0;
   document.getElementById('sheet').classList.add('on');
