@@ -115,6 +115,8 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .head{flex-wrap:wrap}
 .headbtns{display:flex;flex-direction:column;gap:8px;flex:1 0 100%;margin-top:10px;align-items:stretch}
 .headbtns .navbtn{width:100%}
+.headbtns a.navbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;min-height:40px;padding:0 14px;line-height:1;color:var(--ink);font:600 14px/1 'Inter',sans-serif}
+.headbtns a.navbtn:hover{background:rgb(99 91 255 / 0.28)}
 .head>div:first-child{flex:1 1 100%;min-width:0}
 .head h2{overflow-wrap:anywhere}
 .navbtn.ghost{background:var(--soft);border-color:var(--line-strong);color:var(--ink2)}
@@ -236,7 +238,7 @@ function render(){
   const kick=isLec?('Lecture '+lo.n):'Exam paper';
   const h2=isLec?esc(lo.en):esc(po.name);
   const head='<header class="head"><div><span class="kick">'+kick+'</span><h2 dir="ltr" lang="en">'+h2+'</h2></div>'+
-    '<div class="headbtns">'+(isLec?'<button type="button" class="navbtn ghost" data-slides="1">Slides</button>':(PAPERPDF[cur]?'<a class="navbtn ghost dlbtn" href="'+PAPERPDF[cur].h+'" download="'+esc(PAPERPDF[cur].n)+'" rel="noopener">Download</a>':''))+
+    '<div class="headbtns">'+(isLec?'<button type="button" class="navbtn ghost" data-slides="1">Slides</button>':(PAPERPDF[cur]?'<a class="navbtn dlbtn" href="'+PAPERPDF[cur].h+'" download="'+esc(PAPERPDF[cur].n)+'" rel="noopener">Download</a>':''))+
     '<button type="button" class="navbtn" aria-expanded="'+navOpen+'" data-nav="1">Questions</button></div></header>';
   if(!L.length){
     document.getElementById('app').innerHTML=head+'<p class="result-note">No questions here yet.</p>';
