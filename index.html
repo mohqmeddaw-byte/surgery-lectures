@@ -236,7 +236,7 @@ function render(){
   const kick=isLec?('Lecture '+lo.n):'Exam paper';
   const h2=isLec?esc(lo.en):esc(po.name);
   const head='<header class="head"><div><span class="kick">'+kick+'</span><h2 dir="ltr" lang="en">'+h2+'</h2></div>'+
-    '<div class="headbtns">'+(isLec?'<button type="button" class="navbtn ghost" data-slides="1">Slides</button>':'')+
+    '<div class="headbtns">'+(isLec?'<button type="button" class="navbtn ghost" data-slides="1">Slides</button>':(PAPERPDF[cur]?'<a class="navbtn ghost dlbtn" href="'+PAPERPDF[cur].h+'" download="'+esc(PAPERPDF[cur].n)+'" rel="noopener">Download</a>':''))+
     '<button type="button" class="navbtn" aria-expanded="'+navOpen+'" data-nav="1">Questions</button></div></header>';
   if(!L.length){
     document.getElementById('app').innerHTML=head+'<p class="result-note">No questions here yet.</p>';
@@ -330,6 +330,7 @@ document.addEventListener('click',e=>{
   if(d.close!==undefined){navOpen=false;render();return;}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('zoom').classList.contains('on')){closeZoom();return;}if(document.getElementById('sheet').classList.contains('on')){closeSlides();return;}if(navOpen){navOpen=false;render();}}});
+const PAPERPDF={mid24:{h:'papers/fsh-mid-2024.pdf',n:'محلول - ميدترم FSH 2024.pdf'},mans:{h:'papers/general-2025.pdf',n:'محلول - امتحان المنصورة 2025.pdf'},fsh25:{h:'papers/fsh-2025.pdf',n:'محلول - امتحان جراحة 2025.pdf'},peter:{h:'papers/peter-collection.pdf',n:'محلول - تجميعة بيتر.pdf'},rep:{h:'papers/repeated.pdf',n:'Surgery Basm3ga.pdf'},prog26:{h:'papers/prog-2026.pdf',n:'Anesthesia_Exam_Model2_Solved.pdf'}};
 const tab=l=>'<button type="button" class="tab" data-lec="'+l.id+'" aria-pressed="false" title="'+esc(l.en)+'" aria-label="'+esc(l.en)+', '+l.items.length+' questions">'+esc(l.label)+'</button>';
 document.getElementById('nav').innerHTML=DATA.lectures.map(tab).join('');
 const pbtn=(p,cls)=>'<button type="button" class="tab paper'+cls+'" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="auto">'+esc(p.short)+' · <b>'+p.items.length+'</b></span></button>';
