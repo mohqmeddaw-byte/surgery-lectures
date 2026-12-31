@@ -343,7 +343,7 @@ const PAPERPDF={mid24:{h:'papers/fsh-mid-2024.pdf',n:'محلول - ميدترم 
 const tab=l=>'<button type="button" class="tab" data-lec="'+l.id+'" aria-pressed="false" title="'+esc(l.en)+'" aria-label="'+esc(l.en)+', '+l.items.length+' questions">'+esc(l.label)+'</button>';
 document.getElementById('nav').innerHTML=DATA.lectures.map(tab).join('');
 const pbtn=(p,cls)=>'<button type="button" class="tab paper'+cls+'" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="auto">'+esc(p.short)+' · <b>'+p.items.length+'</b></span></button>';
-document.getElementById('pnav').innerHTML=DATA.papers.filter(p=>p.id!=='rep'&&p.id!=='prog26'&&p.id!=='mid26').map(p=>pbtn(p,'')).join('')+'<div class="pair">'+DATA.papers.filter(p=>p.id==='rep'||p.id==='prog26').map(p=>pbtn(p,'')).join('')+'</div>'+'<div class="pair midrow">'+DATA.papers.filter(p=>p.id==='mid26'||p.id==='painq').map(p=>pbtn(p,p.id==='painq'?' imp':'')).join('')+'</div>';
+document.getElementById('pnav').innerHTML=DATA.papers.filter(p=>p.id!=='rep'&&p.id!=='prog26'&&p.id!=='mid26'&&p.id!=='painq').map(p=>pbtn(p,'')).join('')+'<div class="pair">'+DATA.papers.filter(p=>p.id==='rep'||p.id==='prog26').map(p=>pbtn(p,'')).join('')+'</div>'+'<div class="pair midrow">'+DATA.papers.filter(p=>p.id==='mid26'||p.id==='painq').map(p=>pbtn(p,p.id==='painq'?' imp':'')).join('')+'</div>';
 document.getElementById('counts').textContent=(function(){let n=0;DATA.lectures.forEach(l=>n+=l.items.length);return n+' questions from the lectures and '+DATA.papers.reduce((a,p)=>a+p.items.length,0)+' from the exam papers.';})();
 load();
 render();
